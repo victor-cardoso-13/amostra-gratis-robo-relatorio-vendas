@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h1>Relatório de vendas</h1><div class="caixa">
+<form class="linha"><div><label for="d">Data do movimento</label><input id="d" name="data" type="date" value="{{dia or ''}}"></div><button>Gerar relatório</button>
+{% if linhas %}<a class="botao" href="{{url_for('exportar',data=dia)}}">Exportar Excel</a>{% endif %}</form>
+{% if dia and not linhas %}<p class="erro">Nenhuma venda encontrada em {{dia.strftime('%d/%m/%Y')}}.</p>{% endif %}
+{% if linhas %}<table><tr><th>Produto<th>Categoria<th class="n">Qtd.<th class="n">Total</tr>
+{% for p,c,q,u,t in linhas %}<tr><td>{{p}}<td>{{c}}<td class="n">{{q}}<td class="n">{{t|brl}}</tr>{% endfor %}</table>
+<p class="total">Total de {{dia.strftime('%d/%m/%Y')}}: <span id="total" data-valor="{{'%.2f'|format(total)}}">{{total|brl}}</span></p>{% endif %}</div>{% endblock %}

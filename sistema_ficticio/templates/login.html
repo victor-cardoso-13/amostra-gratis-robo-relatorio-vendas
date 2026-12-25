@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}<form class="caixa login" method="post"><h1>Entrar</h1>
+{% if erro %}<p class="erro" role="alert">{{erro}}</p>{% endif %}
+<label for="u">Usuário</label><input id="u" name="usuario" autocomplete="off"><label for="s">Senha</label><input id="s" name="senha" type="password"><br><br><button>Entrar</button></form>{% endblock %}

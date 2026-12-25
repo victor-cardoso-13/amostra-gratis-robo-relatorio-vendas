@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><title>Comandaria</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "DejaVu Sans",Verdana,sans-serif;background:#f6f1e7;color:#2d211b}
+.topo{background:#7a2e1d;color:#fff;padding:14px 28px;display:flex;gap:28px;align-items:center}
+.topo b{font-size:20px}.topo a{color:#fbe3d3;text-decoration:none}.topo small{margin-left:auto;opacity:.85}
+main{max-width:1060px;margin:30px auto;padding:0 28px}h1{font-size:26px;margin:0 0 18px}
+.caixa{background:#fff;border:1px solid #e2d6c3;border-radius:10px;padding:22px}
+label{display:block;margin:10px 0 4px;font-weight:bold}input{font:inherit;padding:10px;border:1px solid #bfae95;border-radius:6px;width:100%}
+button,.botao{font:inherit;font-weight:bold;background:#7a2e1d;color:#fff;border:0;border-radius:6px;padding:11px 20px;text-decoration:none;display:inline-block;cursor:pointer}
+.linha{display:flex;gap:14px;align-items:end}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid #eee3d2;text-align:left}td.n,th.n{text-align:right}.erro{color:#a4161a;font-weight:bold}
+.login{max-width:420px;margin:80px auto}.total{font-weight:bold;font-size:18px}</style></head><body>
+<div class="topo"><b>Comandaria</b>{% if session.ok %}<a href="{{url_for('inicio')}}">Início</a><a href="{{url_for('relatorio')}}">Relatórios</a>{% endif %}<small>sistema fictício de demonstração</small></div>
+<main>{% block c %}{% endblock %}</main></body></html>
