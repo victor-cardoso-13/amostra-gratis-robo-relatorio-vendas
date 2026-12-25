@@ -1,0 +1,20 @@
+# Copie para config.toml e ajuste. A SENHA NÃO FICA AQUI: veja robo/cofre.py
+[sistema]
+url = "http://127.0.0.1:5055"
+usuario = "robo.relatorios"
+
+[relatorio]
+pasta = "saida"                 # aponte para a pasta sincronizada com o Google Drive
+hora_virada = 5                 # venda até 5h da manhã ainda é do dia anterior
+dias_para_recuperar = 3         # se o computador ficou desligado, busca o que faltou
+
+[execucao]
+tentativas = 3
+espera_segundos = 60            # dobra a cada nova tentativa
+mostrar_navegador = false
+
+[alerta]                        # deixe servidor vazio para só gravar o alerta em arquivo
+servidor = ""
+porta = 587
+remetente = ""
+destinatario = ""
